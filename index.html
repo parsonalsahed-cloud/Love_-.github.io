@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ফারহানার জন্য — শাহেদের মনের কিছু কথা</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for Bengali -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Galada&family=Hind+Siliguri:wght@300;400;500;600;700&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        /* Custom Fonts & Midnight Rose + Gold Theme */
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            background: radial-gradient(circle at top center, #290e26 0%, #150717 55%, #08030c 100%);
+            color: #fceef5;
+            overflow-x: hidden;
+            min-height: 100vh;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        .font-poetic {
+            font-family: 'Tiro Bangla', serif;
+        }
+
+        .font-signature {
+            font-family: 'Galada', cursive;
+        }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: rgba(34, 14, 38, 0.65);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(251, 182, 206, 0.2);
+            box-shadow: 0 25px 65px -12px rgba(0, 0, 0, 0.8), 0 0 40px rgba(244, 114, 182, 0.1);
+        }
+
+        /* View Transition Animations */
+        .view-panel {
+            display: none;
+            opacity: 0;
+            transform: translateY(18px) scale(0.98);
+            transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .view-panel.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Romantic Gradient Button */
+        .btn-romantic {
+            background: linear-gradient(135deg, #e11d48 0%, #be185d 50%, #9d174d 100%);
+            box-shadow: 0 8px 25px -4px rgba(225, 29, 72, 0.5);
+            transition: all 0.28s ease;
+        }
+
+        .btn-romantic:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px -4px rgba(225, 29, 72, 0.7);
+        }
+
+        .btn-romantic:active:not(:disabled) {
+            transform: scale(0.96);
+        }
+
+        /* Memory Card Flip Animation (Game 2) */
+        .memory-card {
+            perspective: 900px;
+            cursor: pointer;
+        }
+        .memory-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-style: preserve-3d;
+        }
+        .memory-card.flipped .memory-card-inner,
+        .memory-card.matched .memory-card-inner {
+            transform: rotateY(180deg);
+        }
+        .memory-front, .memory-back {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .memory-front {
+            background: linear-gradient(145deg, rgba(244, 63, 94, 0.22), rgba(251, 191, 36, 0.12));
+            border: 1px solid rgba(251, 182, 206, 0.28);
+        }
+        .memory-back {
+            background: linear-gradient(145deg, rgba(251, 191, 36, 0.25), rgba(225, 29, 72, 0.35));
+            border: 1.5px solid rgba(251, 191, 36, 0.65);
+            transform: rotateY(180deg);
+            box-shadow: 0 0 18px rgba(251, 191, 36, 0.25);
+        }
+        .memory-card.matched .memory-back {
+            border-color: #34d399;
+            box-shadow: 0 0 20px rgba(52, 211, 153, 0.35);
+        }
+
+        /* Game Canvas Touch Action */
+        .game-canvas {
+            touch-action: none;
+            border-radius: 1.25rem;
+            background: radial-gradient(circle at center, rgba(45, 16, 48, 0.85), rgba(16, 6, 20, 0.95));
+            border: 1px solid rgba(251, 191, 36, 0.25);
+            box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.6);
+        }
+
+        /* Progress Pill */
+        .stage-pill {
+            transition: all 0.4s ease;
+        }
+        .stage-pill.active {
+            background: linear-gradient(90deg, #f43f5e, #fbbf24);
+            color: #140514;
+            font-weight: 700;
+            box-shadow: 0 0 15px rgba(251, 191, 36, 0.4);
+        }
+        .stage-pill.done {
+            background: rgba(244, 63, 94, 0.35);
+            color: #fecdd3;
+            border-color: rgba(244, 63, 94, 0.6);
+        }
+
+        /* Toast Notification */
+        #toast {
+            visibility: hidden;
+            opacity: 0;
+            transform: translate(-50%, 20px);
+            transition: all 0.35s ease;
+        }
+        #toast.show {
+            visibility: visible;
+            opacity: 1;
+            transform: translate(-50%, 0);
+        }
+    </style>
+</head>
+<body class="relative flex flex-col items-center justify-between min-h-screen px-4 py-5 sm:py-8 selection:bg-rose-500 selection:text-white">
+
+    <!-- Ambient Firefly & Heart Particle Canvas -->
+    <canvas id="bgCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- Top Header: Recipient & Web Audio Piano Toggle -->
+    <header class="relative z-10 w-full max-w-md flex items-center justify-between mb-3">
+        <div class="flex items-center gap-2">
+            <span class="inline-block w-2.5 h-2.5 rounded-full bg-amber-400 animate-ping"></span>
+            <span class="text-sm font-medium text-rose-200/90">ফারহানার জন্য বিশেষ খেলা ✨</span>
+        </div>
+
+        <button id="musicToggle" onclick="toggleAmbientMusic()" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/10 hover:bg-white/15 border border-amber-300/30 text-amber-200 transition-all active:scale-95">
+            <span id="musicIcon">🔇</span>
+            <span id="musicText">সুর চালু করো</span>
+        </button>
+    </header>
+
+    <!-- Main Interactive Container -->
+    <main class="relative z-10 w-full max-w-md my-auto">
+
+        <!-- Stage Progress Bar (Hidden on Intro) -->
+        <div id="stageProgressBar" class="hidden grid-cols-4 gap-2 mb-4">
+            <div id="pill-1" class="stage-pill text-center py-1 rounded-full text-xs border border-white/15 bg-white/5 text-rose-200/60">ধাপ ১/৪</div>
+            <div id="pill-2" class="stage-pill text-center py-1 rounded-full text-xs border border-white/15 bg-white/5 text-rose-200/60">ধাপ ২/৪</div>
+            <div id="pill-3" class="stage-pill text-center py-1 rounded-full text-xs border border-white/15 bg-white/5 text-rose-200/60">ধাপ ৩/৪</div>
+            <div id="pill-4" class="stage-pill text-center py-1 rounded-full text-xs border border-white/15 bg-white/5 text-rose-200/60">ধাপ ৪/৪</div>
+        </div>
+
+        <div class="glass-card rounded-3xl p-5 sm:p-7 relative overflow-hidden">
+            <!-- Decorative Glows -->
+            <div class="absolute -top-24 -right-24 w-48 h-48 bg-rose-500/20 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-24 -left-24 w-48 h-48 bg-amber-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+            <!-- ==================== 0. WELCOME / INTRO SCREEN ==================== -->
+            <section id="view-intro" class="view-panel active text-center py-2">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-rose-500/25 to-amber-400/20 border border-amber-300/30 mb-4 text-3xl shadow-lg">
+                    🔐💖
+                </div>
+                <h1 class="font-signature text-3xl sm:text-4xl text-amber-300 mb-3">ফারহানা, তোমার জন্য কিছু কথা...</h1>
+                
+                <p class="font-poetic text-base sm:text-lg leading-relaxed text-rose-100/95 mb-6">
+                    “আজ আমি তোমাকে অনেক কষ্ট দিয়েছি, তার জন্য সরাসরি কিছু বলার সাহস নেই। তাই আমার মনের ৪টি গোপন কথা ৪টি ছোট্ট খেলার পেছনে লুকিয়ে রেখেছি। প্রতিটি খেলা জিতলেই আমার মনের একেকটি দরজা তোমার সামনে খুলে যাবে...”
+                </p>
+
+                <div class="p-3.5 rounded-2xl bg-white/5 border border-rose-300/15 text-xs text-rose-200/80 mb-6 flex items-center justify-center gap-2">
+                    <span>🎮</span>
+                    <span>খুব সহজ ও মজার ৪টি গেম — শুধু তোমার জন্য!</span>
+                </div>
+
+                <button onclick="startStageGame(1)" class="btn-romantic w-full py-3.5 px-6 rounded-2xl text-white font-semibold text-base tracking-wide flex items-center justify-center gap-2">
+                    <span>খেলা শুরু করো</span>
+                    <span class="text-lg">✨</span>
+                </button>
+            </section>
+
+            <!-- ==================== STAGE 1: GAME 1 (CATCH FALLING HEARTS) ==================== -->
+            <section id="view-game-1" class="view-panel text-center">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-amber-300">খেলা ১ • হৃদয় জোড়া লাগাও</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-rose-500/25 border border-rose-400/30 text-xs font-bold text-rose-100">
+                        সংগ্রহ: <span id="g1Score">0</span> / 7 ❤️
+                    </span>
+                </div>
+                <p class="text-xs text-rose-200/80 mb-3">আঙুল বা মাউস দিয়ে ঝুড়িটি ডানে-বামে সরিয়ে ৭টি ভালোবাসার হৃদয় ধরো!</p>
+
+                <div class="relative w-full">
+                    <canvas id="game1Canvas" class="game-canvas w-full h-64 sm:h-72 block"></canvas>
+                    <!-- Touch Helper Buttons for Easy Mobile Play -->
+                    <div class="flex justify-between gap-3 mt-3">
+                        <button onpointerdown="moveBasketDir(-1)" onpointerup="moveBasketDir(0)" onpointerleave="moveBasketDir(0)" class="flex-1 py-2.5 rounded-xl bg-white/10 active:bg-rose-500/30 border border-white/15 text-rose-100 font-bold text-sm">
+                            ◀ বামে
+                        </button>
+                        <button onpointerdown="moveBasketDir(1)" onpointerup="moveBasketDir(0)" onpointerleave="moveBasketDir(0)" class="flex-1 py-2.5 rounded-xl bg-white/10 active:bg-rose-500/30 border border-white/15 text-rose-100 font-bold text-sm">
+                            ডানে ▶
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== STAGE 1: MESSAGE 1 ==================== -->
+            <section id="view-msg-1" class="view-panel text-center py-2">
+                <div class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-medium mb-3">
+                    🎉 দারুণ! প্রথম তালা খুলে গেছে
+                </div>
+                <h2 class="font-signature text-3xl text-amber-300 mb-4">স্বীকারোক্তি ও অনুশোচনা</h2>
+                
+                <div class="p-5 rounded-2xl bg-rose-950/45 border border-rose-400/25 mb-6 text-left sm:text-center">
+                    <p class="font-poetic text-lg leading-relaxed text-rose-50">
+                        “ফারহানা, আমি সত্যিই খুব দুঃখিত। আজ না চাইতেও আমি তোমাকে অনেক কষ্ট দিয়েছি, তোমার সুন্দর চোখ দুটোতে পানি এনেছি। বিশ্বাস করো, তোমার চোখের প্রতিটা ফোঁটা পানি আমার বুকে তীরের মতো বিঁধছে। আমি তোমাকে কষ্ট দিতে চাইনি, আমি শুধুই তোমার কাছে ক্ষমা চাই।”
+                    </p>
+                </div>
+
+                <button onclick="startStageGame(2)" class="btn-romantic w-full py-3.5 px-6 rounded-2xl text-white font-semibold text-base flex items-center justify-center gap-2">
+                    <span>পরবর্তী খেলায় যাও (২/৪)</span>
+                    <span>→</span>
+                </button>
+            </section>
+
+            <!-- ==================== STAGE 2: GAME 2 (ROMANTIC MEMORY MATCH) ==================== -->
+            <section id="view-game-2" class="view-panel text-center">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-amber-300">খেলা ২ • ভালোবাসার আলো জ্বালাও</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/30 text-xs font-bold text-amber-200">
+                        জোড়া মিলেছে: <span id="g2Pairs">0</span> / 3 ✨
+                    </span>
+                </div>
+                <p class="text-xs text-rose-200/80 mb-4">কার্ডগুলো উল্টে একই রকমের ৩টি ভালোবাসার চিহ্ন মিলাও!</p>
+
+                <div id="memoryGrid" class="grid grid-cols-3 gap-3 max-w-xs mx-auto mb-3">
+                    <!-- 6 Cards injected dynamically -->
+                </div>
+            </section>
+
+            <!-- ==================== STAGE 2: MESSAGE 2 ==================== -->
+            <section id="view-msg-2" class="view-panel text-center py-2">
+                <div class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-medium mb-3">
+                    ✨ চমৎকার! দ্বিতীয় তালা খুলে গেছে
+                </div>
+                <h2 class="font-signature text-3xl text-amber-300 mb-4">ভুল বোঝাবুঝির অবসান</h2>
+                
+                <div class="p-5 rounded-2xl bg-rose-950/45 border border-rose-400/25 mb-6 text-left sm:text-center">
+                    <p class="font-poetic text-lg leading-relaxed text-rose-50">
+                        “তুমি মনে করছো আমি তোমাকে ঘৃণা করি, বা আর ভালোবাসি না... আমাদের মাঝে দূরত্ব বেড়ে গেছে। কিন্তু শোনো, ঘৃণা তো দূরের কথা, আমি তোমাকে এক মুহূর্তের জন্যও মন থেকে সরাতে পারিনি। সেদিন আমি তোমাকে ঠিকমতো বুঝতে পারিনি, সেটা আমারই ব্যর্থতা ছিল। এই দূরত্ব আমাকেও ভেতর থেকে শেষ করে দিচ্ছে।”
+                    </p>
+                </div>
+
+                <button onclick="startStageGame(3)" class="btn-romantic w-full py-3.5 px-6 rounded-2xl text-white font-semibold text-base flex items-center justify-center gap-2">
+                    <span>তৃতীয় খেলায় যাও (৩/৪)</span>
+                    <span>→</span>
+                </button>
+            </section>
+
+            <!-- ==================== STAGE 3: GAME 3 (CLEAR THE FOG / SCRATCH REVEAL) ==================== -->
+            <section id="view-game-3" class="view-panel text-center">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-amber-300">খেলা ৩ • দূরত্বের মেঘ সরাও</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-rose-500/25 border border-rose-400/30 text-xs font-bold text-rose-100">
+                        পরিষ্কার হয়েছে: <span id="g3Percent">0</span>%
+                    </span>
+                </div>
+                <p class="text-xs text-rose-200/80 mb-3">আঙুল বা মাউস ঘষে অভিমানের মেঘ সরিয়ে ভেতরের সোনালী হৃদয়টি বের করো!</p>
+
+                <div class="relative w-full h-64 sm:h-72 rounded-2xl overflow-hidden border border-amber-300/30 shadow-inner">
+                    <!-- Hidden Glowing Heart Underneath -->
+                    <div class="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-rose-900/80 via-purple-950 to-amber-950/80 p-4">
+                        <div class="text-6xl mb-2 drop-shadow-[0_0_20px_rgba(251,191,36,0.8)] animate-bounce">💛</div>
+                        <p class="font-signature text-2xl text-amber-300">শাহেদ + ফারহানা</p>
+                        <p class="text-xs text-rose-200/80 mt-1">আমাদের মাঝে কোনো মেঘ থাকবে না</p>
+                    </div>
+                    <!-- Scratch-off Fog Canvas -->
+                    <canvas id="game3Canvas" class="absolute inset-0 w-full h-full cursor-pointer touch-none"></canvas>
+                </div>
+            </section>
+
+            <!-- ==================== STAGE 3: MESSAGE 3 ==================== -->
+            <section id="view-msg-3" class="view-panel text-center py-2">
+                <div class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-medium mb-3">
+                    🌟 অসাধারণ! মেঘ কেটে আলো ফুটেছে
+                </div>
+                <h2 class="font-signature text-3xl text-amber-300 mb-4">ধাপে ধাপে নতুন শুরু</h2>
+                
+                <div class="p-5 rounded-2xl bg-rose-950/45 border border-rose-400/25 mb-6 text-left sm:text-center">
+                    <p class="font-poetic text-lg leading-relaxed text-rose-50">
+                        “আমি কথা দিচ্ছি, এবার থেকে কোনো তাড়াহুড়ো নয়—আমি তোমাকে ধাপে ধাপে, খুব যত্ন নিয়ে বুঝতে চাই। তোমার না বলা অভিমানগুলো মন দিয়ে শুনতে চাই। আমাদের মাঝে আর কখনো কোনো ভুল বোঝাবুঝির দেয়াল উঠতে দেব না। তুমি যেভাবে ভালোবাসা পাওয়ার যোগ্য, আমি ঠিক সেভাবেই তোমাকে ভালোবাসতে চাই।”
+                    </p>
+                </div>
+
+                <button onclick="startStageGame(4)" class="btn-romantic w-full py-3.5 px-6 rounded-2xl text-white font-semibold text-base flex items-center justify-center gap-2">
+                    <span>শেষ খেলায় যাও (৪/৪)</span>
+                    <span>→</span>
+                </button>
+            </section>
+
+            <!-- ==================== STAGE 4: GAME 4 (CONNECT THE STARS CONSTELLATION) ==================== -->
+            <section id="view-game-4" class="view-panel text-center">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-amber-300">খেলা ৪ • আমার মনের চাবি</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/30 text-xs font-bold text-amber-200">
+                        নক্ষত্র: <span id="g4StarCount">0</span> / 5 ⭐
+                    </span>
+                </div>
+                <p class="text-xs text-rose-200/80 mb-3">১ থেকে ৫ পর্যন্ত জ্বলজ্বলে তারাগুলো পরপর ছুঁয়ে একটি পূর্ণ হৃদয় আঁকো!</p>
+
+                <canvas id="game4Canvas" class="game-canvas w-full h-64 sm:h-72 block cursor-pointer"></canvas>
+            </section>
+
+            <!-- ==================== STAGE 4: FINAL FINALE & RESPONSE ==================== -->
+            <section id="view-msg-4" class="view-panel text-center py-1">
+                <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-gradient-to-tr from-rose-500/30 to-amber-400/30 border border-amber-300/40 mb-3 text-3xl shadow-lg">
+                    💖
+                </div>
+                <h2 class="font-signature text-3xl text-amber-300 mb-3">শেষ কথা ও তোমার উত্তর</h2>
+
+                <div class="p-4 sm:p-5 rounded-2xl bg-rose-950/50 border border-amber-300/25 mb-5 text-left sm:text-center">
+                    <p class="font-poetic text-base sm:text-lg leading-relaxed text-rose-50 mb-3">
+                        “তুমি সবগুলো তালা খুলে আমার মনের ভেতরটা দেখে নিয়েছো। দূরত্ব যতই হোক, আমি এখনো তোমাকে ঠিক আগের মতোই পাগলের মতো ভালোবাসি। আমাকে কি আরেকটা সুযোগ দেবে—তোমার হাতটা ধরে সব ঠিক করে নেওয়ার?”
+                    </p>
+                    <p class="font-signature text-xl text-amber-300 text-right">
+                        — ইতি, তোমার শাহেদ
+                    </p>
+                </div>
+
+                <!-- Response Options -->
+                <div id="responseSelector" class="space-y-2.5">
+                    <button onclick="selectFinalReply('forgive')" class="btn-romantic w-full py-3 px-4 rounded-2xl text-white font-semibold text-sm sm:text-base shadow-lg">
+                        আমি তোমাকে ক্ষমা করলাম ❤️
+                    </button>
+
+                    <button onclick="selectFinalReply('time')" class="w-full py-3 px-4 rounded-2xl bg-white/10 hover:bg-white/15 border border-rose-200/25 text-rose-100 font-medium text-sm transition-all active:scale-98">
+                        একটু সময় দাও, কথা বলবো 🤍
+                    </button>
+
+                    <!-- Custom Short Reply Box -->
+                    <div class="pt-2">
+                        <div class="flex gap-2">
+                            <input id="customReplyInput" type="text" placeholder="অথবা নিজের মনের কথা লিখো..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-black/35 border border-rose-300/25 text-sm text-rose-100 placeholder-rose-300/40 focus:outline-none focus:border-amber-300/60">
+                            <button onclick="selectFinalReply('custom')" class="px-4 py-2.5 rounded-xl bg-amber-400/25 hover:bg-amber-400/35 border border-amber-300/40 text-amber-200 text-sm font-semibold transition-all active:scale-95">
+                                তৈরি করো
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formatted Reply Share Box (Revealed on Choice) -->
+                <div id="shareResultBox" class="hidden mt-4 p-4 rounded-2xl bg-gradient-to-b from-rose-500/20 to-amber-500/10 border border-amber-300/40 text-center">
+                    <p id="sweetReactionText" class="text-sm font-medium text-amber-200 mb-2"></p>
+                    <div id="formattedReplyCard" class="p-3 rounded-xl bg-black/40 border border-white/10 text-xs sm:text-sm text-rose-100 italic mb-3"></div>
+                    
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <button onclick="copyFinalReply()" class="py-2.5 px-3 rounded-xl bg-white/15 hover:bg-white/20 border border-white/20 text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition-all active:scale-95">
+                            <span>📋</span>
+                            <span>কপি করো</span>
+                        </button>
+                        <a id="whatsappShareLink" href="#" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-xl bg-emerald-600/80 hover:bg-emerald-600 border border-emerald-400/40 text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition-all active:scale-95">
+                            <span>💬</span>
+                            <span>WhatsApp-এ পাঠাও</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Footer Signature -->
+    <footer class="relative z-10 text-center mt-4">
+        <p class="text-xs text-rose-200/50">
+            শুধুমাত্র ফারহানার জন্য ভালোবাসায় তৈরি • <span class="font-signature text-sm text-rose-300/80">শাহেদ</span>
+        </p>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-1/2 z-50 px-5 py-2.5 rounded-full bg-rose-950/95 border border-amber-300/50 text-amber-200 text-xs sm:text-sm shadow-2xl backdrop-blur-md">
+        মেসেজটি কপি হয়েছে! এখন শাহেদকে পাঠিয়ে দাও 💌
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. GLOBAL VIEW & STAGE NAVIGATION
+        // ==========================================
+        let activeViewId = 'view-intro';
+        let game1AnimId = null;
+        let isCelebration = false;
+
+        function switchView(nextViewId) {
+            // Stop Game 1 loop if running
+            if (game1AnimId) {
+                cancelAnimationFrame(game1AnimId);
+                game1AnimId = null;
+            }
+
+            const currentEl = document.getElementById(activeViewId);
+            const nextEl = document.getElementById(nextViewId);
+
+            if (currentEl) currentEl.classList.remove('active');
+
+            setTimeout(() => {
+                if (nextEl) nextEl.classList.add('active');
+                activeViewId = nextViewId;
+            }, 120);
+        }
+
+        function updateStagePills(stageNum) {
+            const bar = document.getElementById('stageProgressBar');
+            bar.classList.remove('hidden');
+            bar.classList.add('grid');
+
+            for (let i = 1; i <= 4; i++) {
+                const pill = document.getElementById(`pill-${i}`);
+                pill.classList.remove('active', 'done');
+                if (i < stageNum) pill.classList.add('done');
+                else if (i === stageNum) pill.classList.add('active');
+            }
+        }
+
+        function startStageGame(stageNum) {
+            playChime(523.25);
+            updateStagePills(stageNum);
+
+            if (stageNum === 1) {
+                switchView('view-game-1');
+                setTimeout(initGame1, 180);
+            } else if (stageNum === 2) {
+                switchView('view-game-2');
+                setTimeout(initGame2, 180);
+            } else if (stageNum === 3) {
+                switchView('view-game-3');
+                setTimeout(initGame3, 180);
+            } else if (stageNum === 4) {
+                switchView('view-game-4');
+                setTimeout(initGame4, 180);
+            }
+        }
+
+        function unlockMessage(stageNum) {
+            playWinFanfare();
+            spawnBurst(window.innerWidth / 2, window.innerHeight / 2, 42);
+            switchView(`view-msg-${stageNum}`);
+        }
+
+        // ==========================================
+        // 2. MINI-GAME 1: CATCH FALLING HEARTS
+        // ==========================================
+        let g1BasketX = 0;
+        let g1MoveDir = 0;
+        let g1Score = 0;
+        let g1Items = [];
+        let g1Sparkles = [];
+
+        function moveBasketDir(dir) {
+            g1MoveDir = dir;
+        }
+
+        function initGame1() {
+            const canvas = document.getElementById('game1Canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+
+            g1Score = 0;
+            g1Items = [];
+            g1Sparkles = [];
+            g1BasketX = canvas.width / 2;
+            document.getElementById('g1Score').innerText = '0';
+
+            let spawnTimer = 0;
+            let isWon = false;
+
+            // Pointer/Touch Drag Control
+            const updateBasketFromPointer = (clientX) => {
+                const rect = canvas.getBoundingClientRect();
+                const relX = clientX - rect.left;
+                g1BasketX = Math.max(36, Math.min(canvas.width - 36, relX));
+            };
+
+            canvas.onpointermove = (e) => {
+                if (e.buttons > 0 || e.pointerType === 'touch') {
+                    updateBasketFromPointer(e.clientX);
+                }
+            };
+            canvas.onpointerdown = (e) => updateBasketFromPointer(e.clientX);
+
+            function loop() {
+                if (isWon) return;
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                // Keyboard / Button smooth movement
+                if (g1MoveDir !== 0) {
+                    g1BasketX += g1MoveDir * 6.5;
+                    g1BasketX = Math.max(36, Math.min(canvas.width - 36, g1BasketX));
+                }
+
+                // Spawn falling hearts & playful teardrops
+                spawnTimer++;
+                if (spawnTimer % 42 === 0) {
+                    const isHeart = Math.random() < 0.75; // 75% hearts, 25% teardrops (turn into sparkles!)
+                    g1Items.push({
+                        x: Math.random() * (canvas.width - 50) + 25,
+                        y: -20,
+                        speed: Math.random() * 1.6 + 2.1,
+                        isHeart: isHeart,
+                        wobble: Math.random() * Math.PI * 2
+                    });
+                }
+
+                // Draw Basket (Glowing Golden-Rose Cup)
+                const basketY = canvas.height - 28;
+                ctx.save();
+                ctx.translate(g1BasketX, basketY);
+                ctx.fillStyle = 'rgba(251, 191, 36, 0.25)';
+                ctx.strokeStyle = '#fbbf24';
+                ctx.lineWidth = 2.5;
+                ctx.shadowBlur = 15;
+                ctx.shadowColor = '#f43f5e';
+                ctx.beginPath();
+                ctx.arc(0, -4, 34, 0, Math.PI, false);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+                ctx.font = '20px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('🤲', 0, 12);
+                ctx.restore();
+
+                // Update & Draw Falling Items
+                for (let i = g1Items.length - 1; i >= 0; i--) {
+                    const item = g1Items[i];
+                    item.y += item.speed;
+                    item.wobble += 0.05;
+                    const drawX = item.x + Math.sin(item.wobble) * 8;
+
+                    ctx.font = '26px sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillText(item.isHeart ? '❤️' : '💧', drawX, item.y);
+
+                    // Collision Check with Basket
+                    if (Math.abs(drawX - g1BasketX) < 42 && Math.abs(item.y - basketY) < 26) {
+                        if (item.isHeart) {
+                            g1Score++;
+                            document.getElementById('g1Score').innerText = g1Score;
+                            playChime(523.25 + g1Score * 45);
+                        } else {
+                            // Teardrops playfully turn into sparkles (no frustrating penalty!)
+                            playChime(880);
+                        }
+
+                        for (let s = 0; s < 8; s++) {
+                            g1Sparkles.push({
+                                x: drawX,
+                                y: item.y,
+                                vx: (Math.random() - 0.5) * 5,
+                                vy: (Math.random() - 0.5) * 5,
+                                life: 1
+                            });
+                        }
+                        g1Items.splice(i, 1);
+
+                        if (g1Score >= 7 && !isWon) {
+                            isWon = true;
+                            setTimeout(() => unlockMessage(1), 350);
+                            return;
+                        }
+                        continue;
+                    }
+
+                    if (item.y > canvas.height + 30) {
+                        g1Items.splice(i, 1);
+                    }
+                }
+
+                // Draw Mini Sparkles
+                for (let i = g1Sparkles.length - 1; i >= 0; i--) {
+                    const sp = g1Sparkles[i];
+                    sp.x += sp.vx;
+                    sp.y += sp.vy;
+                    sp.life -= 0.04;
+                    ctx.fillStyle = `rgba(251, 191, 36, ${Math.max(0, sp.life)})`;
+                    ctx.beginPath();
+                    ctx.arc(sp.x, sp.y, 3, 0, Math.PI * 2);
+                    ctx.fill();
+                    if (sp.life <= 0) g1Sparkles.splice(i, 1);
+                }
+
+                game1AnimId = requestAnimationFrame(loop);
+            }
+
+            loop();
+        }
+
+        // ==========================================
+        // 3. MINI-GAME 2: ROMANTIC MEMORY MATCH (6 CARDS)
+        // ==========================================
+        function initGame2() {
+            const grid = document.getElementById('memoryGrid');
+            grid.innerHTML = '';
+            document.getElementById('g2Pairs').innerText = '0';
+
+            const icons = ['❤️', '🌹', '✨', '❤️', '🌹', '✨'];
+            // Shuffle icons
+            for (let i = icons.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [icons[i], icons[j]] = [icons[j], icons[i]];
+            }
+
+            let flippedCards = [];
+            let matchedPairs = 0;
+            let lockBoard = false;
+
+            icons.forEach((icon) => {
+                const card = document.createElement('div');
+                card.className = 'memory-card h-24 sm:h-28';
+                card.dataset.icon = icon;
+
+                card.innerHTML = `
+                    <div class="memory-card-inner">
+                        <div class="memory-front text-2xl text-rose-200/70 shadow-md">💌</div>
+                        <div class="memory-back text-3xl sm:text-4xl">${icon}</div>
+                    </div>
+                `;
+
+                card.addEventListener('click', () => {
+                    if (lockBoard || card.classList.contains('flipped') || card.classList.contains('matched')) return;
+
+                    playChime(587.33);
+                    card.classList.add('flipped');
+                    flippedCards.push(card);
+
+                    if (flippedCards.length === 2) {
+                        lockBoard = true;
+                        const [c1, c2] = flippedCards;
+
+                        if (c1.dataset.icon === c2.dataset.icon) {
+                            c1.classList.add('matched');
+                            c2.classList.add('matched');
+                            matchedPairs++;
+                            document.getElementById('g2Pairs').innerText = matchedPairs;
+                            playChime(783.99);
+                            flippedCards = [];
+                            lockBoard = false;
+
+                            if (matchedPairs === 3) {
+                                setTimeout(() => unlockMessage(2), 550);
+                            }
+                        } else {
+                            setTimeout(() => {
+                                c1.classList.remove('flipped');
+                                c2.classList.remove('flipped');
+                                flippedCards = [];
+                                lockBoard = false;
+                            }, 700);
+                        }
+                    }
+                });
+
+                grid.appendChild(card);
+            });
+        }
+
+        // ==========================================
+        // 4. MINI-GAME 3: CLEAR THE FOG / SCRATCH REVEAL
+        // ==========================================
+        function initGame3() {
+            const canvas = document.getElementById('game3Canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+
+            document.getElementById('g3Percent').innerText = '0';
+
+            // Paint Dreamy Misty Cloud Layer
+            const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+            grad.addColorStop(0, '#3b1c40');
+            grad.addColorStop(0.5, '#4c244b');
+            grad.addColorStop(1, '#2b1230');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Soft cloud puffs texture
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
+            for (let i = 0; i < 35; i++) {
+                ctx.beginPath();
+                ctx.arc(Math.random() * canvas.width, Math.random() * canvas.height, Math.random() * 45 + 20, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            ctx.fillStyle = '#fbcfe8';
+            ctx.font = '600 16px "Hind Siliguri", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('☁️ অভিমানের মেঘ ঘষে সরিয়ে দাও ☁️', canvas.width / 2, canvas.height / 2);
+
+            let isDrawing = false;
+            let completed = false;
+            let moveCounter = 0;
+
+            const scratch = (clientX, clientY) => {
+                if (completed) return;
+                const rect = canvas.getBoundingClientRect();
+                const x = clientX - rect.left;
+                const y = clientY - rect.top;
+
+                ctx.globalCompositeOperation = 'destination-out';
+                ctx.beginPath();
+                ctx.arc(x, y, 30, 0, Math.PI * 2);
+                ctx.fill();
+
+                moveCounter++;
+                if (moveCounter % 6 === 0) {
+                    checkScratchProgress();
+                }
+            };
+
+            const checkScratchProgress = () => {
+                const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+                let transparentPixels = 0;
+                const step = 32; // Sample every 8th pixel for super smooth mobile performance
+                let totalSampled = 0;
+
+                for (let i = 3; i < imgData.length; i += step) {
+                    totalSampled++;
+                    if (imgData[i] < 128) transparentPixels++;
+                }
+
+                const pct = Math.min(100, Math.round((transparentPixels / totalSampled) * 100));
+                document.getElementById('g3Percent').innerText = pct;
+
+                if (pct >= 65 && !completed) {
+                    completed = true;
+                    document.getElementById('g3Percent').innerText = '100';
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    setTimeout(() => unlockMessage(3), 500);
+                }
+            };
+
+            canvas.onpointerdown = (e) => {
+                isDrawing = true;
+                playChime(659.25);
+                scratch(e.clientX, e.clientY);
+            };
+            canvas.onpointermove = (e) => {
+                if (isDrawing) scratch(e.clientX, e.clientY);
+            };
+            window.onpointerup = () => {
+                isDrawing = false;
+            };
+        }
+
+        // ==========================================
+        // 5. MINI-GAME 4: CONNECT THE STARS HEART CONSTELLATION
+        // ==========================================
+        function initGame4() {
+            const canvas = document.getElementById('game4Canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+
+            document.getElementById('g4StarCount').innerText = '0';
+
+            const w = canvas.width;
+            const h = canvas.height;
+
+            // 5 Star Coordinates forming a symmetrical Heart
+            const stars = [
+                { id: 1, x: w * 0.50, y: h * 0.34 }, // Top center dip
+                { id: 2, x: w * 0.74, y: h * 0.24 }, // Top right lobe
+                { id: 3, x: w * 0.78, y: h * 0.54 }, // Mid right
+                { id: 4, x: w * 0.50, y: h * 0.82 }, // Bottom tip
+                { id: 5, x: w * 0.22, y: h * 0.54 }, // Mid left
+                // Note: 5th tap closes the heart back through top-left lobe automatically!
+            ];
+
+            let nextStarIndex = 0;
+            let completed = false;
+
+            function drawConstellation() {
+                ctx.clearRect(0, 0, w, h);
+
+                // Subtle dashed guide outline
+                ctx.save();
+                ctx.strokeStyle = 'rgba(251, 191, 36, 0.16)';
+                ctx.setLineDash([5, 5]);
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(stars[0].x, stars[0].y);
+                for (let i = 1; i < stars.length; i++) ctx.lineTo(stars[i].x, stars[i].y);
+                ctx.quadraticCurveTo(w * 0.22, h * 0.22, stars[0].x, stars[0].y);
+                ctx.stroke();
+                ctx.restore();
+
+                // Draw Glowing Connected Golden Lines
+                if (nextStarIndex > 1) {
+                    ctx.save();
+                    ctx.strokeStyle = '#fbbf24';
+                    ctx.lineWidth = 3.5;
+                    ctx.shadowBlur = 15;
+                    ctx.shadowColor = '#f43f5e';
+                    ctx.beginPath();
+                    ctx.moveTo(stars[0].x, stars[0].y);
+                    for (let i = 1; i < nextStarIndex; i++) {
+                        ctx.lineTo(stars[i].x, stars[i].y);
+                    }
+                    if (completed) {
+                        ctx.quadraticCurveTo(w * 0.22, h * 0.22, stars[0].x, stars[0].y);
+                    }
+                    ctx.stroke();
+                    ctx.restore();
+                }
+
+                // Draw Each Star Node
+                stars.forEach((star, idx) => {
+                    const isConnected = idx < nextStarIndex;
+                    const isNext = idx === nextStarIndex && !completed;
+
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.arc(star.x, star.y, isNext ? 22 : 18, 0, Math.PI * 2);
+                    ctx.fillStyle = isConnected
+                        ? 'rgba(251, 191, 36, 0.35)'
+                        : isNext
+                            ? 'rgba(244, 63, 94, 0.45)'
+                            : 'rgba(255, 255, 255, 0.1)';
+                    ctx.strokeStyle = isConnected || isNext ? '#fbbf24' : 'rgba(255, 255, 255, 0.3)';
+                    ctx.lineWidth = isNext ? 3 : 1.5;
+                    if (isNext || isConnected) {
+                        ctx.shadowBlur = 16;
+                        ctx.shadowColor = '#fbbf24';
+                    }
+                    ctx.fill();
+                    ctx.stroke();
+
+                    // Number Label (Bengali digits)
+                    const bnDigits = ['১', '২', '৩', '৪', '৫'];
+                    ctx.fillStyle = '#fff';
+                    ctx.font = 'bold 15px "Hind Siliguri", sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(bnDigits[idx], star.x, star.y);
+                    ctx.restore();
+                });
+            }
+
+            drawConstellation();
+
+            canvas.onpointerdown = (e) => {
+                if (completed) return;
+                const rect = canvas.getBoundingClientRect();
+                const clickX = e.clientX - rect.left;
+                const clickY = e.clientY - rect.top;
+
+                const targetStar = stars[nextStarIndex];
+                const dist = Math.hypot(clickX - targetStar.x, clickY - targetStar.y);
+
+                if (dist <= 38) {
+                    nextStarIndex++;
+                    document.getElementById('g4StarCount').innerText = nextStarIndex;
+                    playChime(523.25 + nextStarIndex * 70);
+                    spawnBurst(e.clientX, e.clientY, 12);
+
+                    if (nextStarIndex === stars.length) {
+                        completed = true;
+                        drawConstellation();
+                        setTimeout(() => unlockMessage(4), 650);
+                    } else {
+                        drawConstellation();
+                    }
+                }
+            };
+        }
+
+        // ==========================================
+        // 6. FINAL RESPONSE & WHATSAPP / COPY SHARE
+        // ==========================================
+        let finalReplyMessage = '';
+
+        function selectFinalReply(type) {
+            const reactionEl = document.getElementById('sweetReactionText');
+            const cardEl = document.getElementById('formattedReplyCard');
+            const shareBox = document.getElementById('shareResultBox');
+            const waLink = document.getElementById('whatsappShareLink');
+
+            if (type === 'forgive') {
+                isCelebration = true;
+                reactionEl.innerText = 'ধন্যবাদ আমার জান! কথা দিচ্ছি আর কখনো কষ্ট দেব না ❤️';
+                finalReplyMessage = 'শাহেদ, আমি তোমার ৪টি খেলাই জিতে সব কথা পড়েছি। আমি তোমাকে ক্ষমা করলাম, কিন্তু আর কখনো আমাকে কাঁদাবে না। ভালোবাসি ❤️ — ফারহানা';
+                playWinFanfare();
+                spawnBurst(window.innerWidth / 2, window.innerHeight / 2, 55);
+            } else if (type === 'time') {
+                reactionEl.innerText = 'আমি অপেক্ষায় থাকবো, কোনো তাড়াহুড়ো নেই 🤍';
+                finalReplyMessage = 'শাহেদ, আমি তোমার মেসেজগুলো পড়েছি। আমার একটু সময় দাও, মনটা শান্ত হলে আমরা কথা বলবো 🤍 — ফারহানা';
+                playChime(523.25);
+            } else {
+                const customText = document.getElementById('customReplyInput').value.trim();
+                if (!customText) {
+                    showToast('আগে নিচের বক্সে ছোট্ট করে কিছু লিখো ✍️');
+                    return;
+                }
+                reactionEl.innerText = 'তোমার উত্তরটি তৈরি হয়ে গেছে ✨';
+                finalReplyMessage = `শাহেদ, তোমার খেলার উত্তর: "${customText}" — ফারহানা 💌`;
+                playChime(659.25);
+            }
+
+            cardEl.innerText = finalReplyMessage;
+            waLink.href = `https://wa.me/?text=${encodeURIComponent(finalReplyMessage)}`;
+            shareBox.classList.remove('hidden');
+        }
+
+        function copyFinalReply() {
+            const temp = document.createElement('textarea');
+            temp.value = finalReplyMessage;
+            document.body.appendChild(temp);
+            temp.select();
+            temp.setSelectionRange(0, 99999);
+            try {
+                document.execCommand('copy');
+                showToast('মেসেজটি কপি হয়েছে! এখন শাহেদকে পাঠিয়ে দাও 💌');
+            } catch (err) {
+                console.error(err);
+            }
+            document.body.removeChild(temp);
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.innerText = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3200);
+        }
+
+        // ==========================================
+        // 7. WEB AUDIO API PIANO & CHIME SYNTHESIZER
+        // ==========================================
+        let audioCtx = null;
+        let isMusicOn = false;
+        let bgMusicTimer = null;
+        const notes = [261.63, 329.63, 392.00, 493.88, 523.25, 493.88, 392.00, 329.63];
+        let noteIdx = 0;
+
+        function ensureAudio() {
+            if (!audioCtx) {
+                const AC = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AC();
+            }
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+        }
+
+        function playTone(freq, dur = 1.6, vol = 0.05) {
+            if (!audioCtx) return;
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now);
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.exponentialRampToValueAtTime(vol, now + 0.05);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + dur);
+        }
+
+        function playChime(freq) {
+            if (!isMusicOn) return;
+            playTone(freq, 1.1, 0.05);
+        }
+
+        function playWinFanfare() {
+            if (!isMusicOn) return;
+            playTone(523.25, 1.4, 0.06);
+            setTimeout(() => playTone(659.25, 1.4, 0.06), 140);
+            setTimeout(() => playTone(783.99, 1.6, 0.06), 280);
+            setTimeout(() => playTone(1046.50, 2.0, 0.07), 420);
+        }
+
+        function toggleAmbientMusic() {
+            const icon = document.getElementById('musicIcon');
+            const text = document.getElementById('musicText');
+
+            if (!isMusicOn) {
+                ensureAudio();
+                isMusicOn = true;
+                icon.innerText = '🎵';
+                text.innerText = 'সুর চলছে';
+                playTone(notes[noteIdx], 2.2, 0.05);
+                noteIdx = (noteIdx + 1) % notes.length;
+
+                bgMusicTimer = setInterval(() => {
+                    playTone(notes[noteIdx], 2.4, 0.045);
+                    noteIdx = (noteIdx + 1) % notes.length;
+                }, 1450);
+            } else {
+                isMusicOn = false;
+                clearInterval(bgMusicTimer);
+                icon.innerText = '🔇';
+                text.innerText = 'সুর চালু করো';
+            }
+        }
+
+        // ==========================================
+        // 8. AMBIENT FIREFLY & HEART PARTICLES CANVAS
+        // ==========================================
+        const bgCanvas = document.getElementById('bgCanvas');
+        const bgCtx = bgCanvas.getContext('2d');
+        let bgParticles = [];
+
+        function resizeBg() {
+            bgCanvas.width = window.innerWidth;
+            bgCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeBg);
+        resizeBg();
+
+        class BgParticle {
+            constructor(x, y, burst = false) {
+                this.x = x ?? Math.random() * bgCanvas.width;
+                this.y = y ?? Math.random() * bgCanvas.height;
+                this.burst = burst;
+                this.isHeart = burst ? true : Math.random() < 0.3;
+                this.size = this.isHeart ? Math.random() * 8 + 7 : Math.random() * 2.5 + 1.2;
+
+                if (burst) {
+                    const ang = Math.random() * Math.PI * 2;
+                    const spd = Math.random() * 4.5 + 1.5;
+                    this.vx = Math.cos(ang) * spd;
+                    this.vy = Math.sin(ang) * spd - 1.5;
+                    this.life = 1;
+                    this.decay = Math.random() * 0.016 + 0.01;
+                } else {
+                    this.vx = (Math.random() - 0.5) * 0.4;
+                    this.vy = -(Math.random() * 0.5 + 0.2);
+                    this.life = 1;
+                    this.decay = 0;
+                }
+                this.color = Math.random() > 0.45 ? '251, 113, 133' : '251, 191, 36';
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                if (this.burst) {
+                    this.vy += 0.05;
+                    this.life -= this.decay;
+                } else if (this.y < -20) {
+                    this.y = bgCanvas.height + 20;
+                    this.x = Math.random() * bgCanvas.width;
+                }
+            }
+
+            draw() {
+                bgCtx.save();
+                bgCtx.globalAlpha = this.burst ? Math.max(0, this.life) : 0.45;
+                bgCtx.fillStyle = `rgb(${this.color})`;
+                bgCtx.shadowBlur = 10;
+                bgCtx.shadowColor = `rgb(${this.color})`;
+
+                if (this.isHeart) {
+                    const s = this.size;
+                    bgCtx.beginPath();
+                    bgCtx.moveTo(this.x, this.y + s * 0.3);
+                    bgCtx.bezierCurveTo(this.x, this.y, this.x - s / 2, this.y, this.x - s / 2, this.y + s * 0.3);
+                    bgCtx.bezierCurveTo(this.x - s / 2, this.y + s * 0.65, this.x, this.y + s * 0.85, this.x, this.y + s);
+                    bgCtx.bezierCurveTo(this.x, this.y + s * 0.85, this.x + s / 2, this.y + s * 0.65, this.x + s / 2, this.y + s * 0.3);
+                    bgCtx.bezierCurveTo(this.x + s / 2, this.y, this.x, this.y, this.x, this.y + s * 0.3);
+                    bgCtx.fill();
+                } else {
+                    bgCtx.beginPath();
+                    bgCtx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    bgCtx.fill();
+                }
+                bgCtx.restore();
+            }
+        }
+
+        function spawnBurst(x, y, count) {
+            for (let i = 0; i < count; i++) {
+                bgParticles.push(new BgParticle(x, y, true));
+            }
+        }
+
+        function animateBg() {
+            bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+            if (isCelebration && Math.random() < 0.14) {
+                bgParticles.push(new BgParticle(Math.random() * bgCanvas.width, bgCanvas.height + 10, false));
+                if (bgParticles.length > 100) bgParticles.shift();
+            }
+            for (let i = bgParticles.length - 1; i >= 0; i--) {
+                bgParticles[i].update();
+                bgParticles[i].draw();
+                if (bgParticles[i].burst && bgParticles[i].life <= 0) bgParticles.splice(i, 1);
+            }
+            requestAnimationFrame(animateBg);
+        }
+
+        window.onload = function () {
+            for (let i = 0; i < 36; i++) bgParticles.push(new BgParticle());
+            animateBg();
+        };
+    </script>
+</body>
+</html>
